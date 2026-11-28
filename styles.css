@@ -1,0 +1,242 @@
+/* ============================================================
+   Minim Distraksi — Zero-Blur, Zero-GPU-Overhead Solid Covers
+   ============================================================ */
+
+:root {
+  --md-surface: var(--yt-spec-raised-background, #181818);
+  --md-border: var(--yt-spec-10-percent-layer, rgba(255, 255, 255, 0.1));
+  --md-text: var(--yt-spec-text-primary, #f1f1f1);
+  --md-muted: var(--yt-spec-text-secondary, #aaaaaa);
+  --md-btn-bg: var(--yt-spec-badge-chip-background, rgba(255, 255, 255, 0.1));
+  --md-btn-hover: var(--yt-spec-button-chip-background-hover, rgba(255, 255, 255, 0.18));
+}
+
+/* Optional custom solid color themes (no blur, no backdrop-filter) */
+html[data-md-theme="charcoal"] {
+  --md-surface: #141416;
+  --md-border: #2a2a2e;
+  --md-text: #ececef;
+  --md-muted: #9a9aa3;
+  --md-btn-bg: #232328;
+  --md-btn-hover: #303038;
+}
+
+html[data-md-theme="slate"] {
+  --md-surface: #1b222c;
+  --md-border: #2d3848;
+  --md-text: #edf2f7;
+  --md-muted: #9aa8bc;
+  --md-btn-bg: #273242;
+  --md-btn-hover: #344256;
+}
+
+html[data-md-theme="paper"] {
+  --md-surface: #f4f1ea;
+  --md-border: #ddd6c7;
+  --md-text: #22201c;
+  --md-muted: #666055;
+  --md-btn-bg: #e6e0d3;
+  --md-btn-hover: #d8d0bf;
+}
+
+/* ============================================================
+   1. WATCH PAGE: RIGHT SIDEBAR RECOMMENDATIONS (#related)
+   Only targets #related so #playlist, #panels (Transcript/Chapters),
+   and #chat-container remain completely usable.
+   ============================================================ */
+html.md-cover-related:not(.md-reveal-related) ytd-watch-flexy #secondary #related> :not(.md-related-cover) {
+  display: none !important;
+}
+
+/* Also hide below-player related feed on narrow screens */
+html.md-cover-related:not(.md-reveal-related) ytd-watch-flexy #below #related> :not(.md-related-cover) {
+  display: none !important;
+}
+
+.md-related-cover {
+  display: none;
+  background-color: var(--md-surface);
+  border: 1px solid var(--md-border);
+  border-radius: 12px;
+  padding: 28px 20px;
+  margin-bottom: 16px;
+  text-align: center;
+  box-sizing: border-box;
+  font-family: "Roboto", "Arial", sans-serif;
+}
+
+html.md-cover-related:not(.md-reveal-related) .md-related-cover {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 220px;
+}
+
+.md-cover-badge {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--md-muted);
+}
+
+.md-cover-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--md-text);
+  line-height: 1.35;
+}
+
+.md-cover-desc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--md-muted);
+  line-height: 1.5;
+  max-width: 280px;
+}
+
+.md-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.md-btn {
+  appearance: none;
+  border: 1px solid var(--md-border);
+  background-color: var(--md-btn-bg);
+  color: var(--md-text);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.md-btn:hover {
+  background-color: var(--md-btn-hover);
+}
+
+.md-btn-ghost {
+  background-color: transparent;
+  color: var(--md-muted);
+}
+
+.md-btn-ghost:hover {
+  color: var(--md-text);
+  background-color: var(--md-btn-bg);
+}
+
+/* Re-cover bar when user temporarily revealed recommendations */
+.md-recover-bar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background-color: var(--md-surface);
+  border: 1px solid var(--md-border);
+  border-radius: 10px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  font-family: "Roboto", "Arial", sans-serif;
+  font-size: 12px;
+  color: var(--md-muted);
+}
+
+html.md-cover-related.md-reveal-related .md-recover-bar {
+  display: flex;
+}
+
+/* ============================================================
+   2. HOMEPAGE FEED COVER (Force Intentional Search)
+   ============================================================ */
+html.md-cover-home:not(.md-reveal-home) ytd-browse[page-subtype="home"] ytd-two-column-browse-results-renderer #primary> :not(.md-home-cover),
+html.md-cover-home:not(.md-reveal-home) ytd-browse[page-subtype="home"] #header {
+  display: none !important;
+}
+
+.md-home-cover {
+  display: none;
+  background-color: var(--md-surface);
+  border: 1px solid var(--md-border);
+  border-radius: 16px;
+  padding: 56px 28px;
+  margin: 48px auto;
+  max-width: 540px;
+  width: calc(100% - 32px);
+  text-align: center;
+  box-sizing: border-box;
+  font-family: "Roboto", "Arial", sans-serif;
+}
+
+html.md-cover-home:not(.md-reveal-home) ytd-browse[page-subtype="home"] .md-home-cover {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.md-home-cover .md-cover-title {
+  font-size: 22px;
+}
+
+.md-home-cover .md-cover-desc {
+  font-size: 14px;
+  max-width: 400px;
+}
+
+/* ============================================================
+   3. OPTIONAL: HIDE SHORTS SHELVES & MENU
+   ============================================================ */
+html.md-hide-shorts ytd-reel-shelf-renderer,
+html.md-hide-shorts ytd-rich-shelf-renderer[is-shorts],
+html.md-hide-shorts grid-shelf-view-model:has(ytm-shorts-lockup-view-model),
+html.md-hide-shorts ytd-guide-entry-renderer a[title="Shorts"],
+html.md-hide-shorts ytd-mini-guide-entry-renderer[aria-label="Shorts"] {
+  display: none !important;
+}
+
+/* ============================================================
+   3B. SINGLE SHORT ONLY (No next Short peeking / no doomscroll)
+   Keeps comments & engagement panels scrollable!
+   ============================================================ */
+
+  html.md-single-short ytd-shorts ytd-reel-video-renderer:not([is-active]),
+  html.md-single-short ytd-shorts .reel-video-in-sequence-new:not([id="0"]):not(:has(ytd-reel-video-renderer-cow, ytd-player)) {
+    display: none !important;
+  }
+
+  html.md-single-short ytd-shorts #navigation-button-down,
+  html.md-single-short ytd-shorts #navigation-button-up,
+  html.md-single-short ytd-shorts .navigation-container {
+    display: none !important;
+  }
+
+
+    html.md-single-short ytd-shorts #shorts-container,
+    html.md-single-short ytd-shorts #shorts-inner-container {
+      overflow-y: hidden !important;
+    }
+
+    /* ============================================================
+   4. OPTIONAL: HIDE END-SCREEN RECOMMENDATIONS
+   ============================================================ */
+    html.md-hide-endscreen .ytp-ce-element,
+    html.md-hide-endscreen .ytp-endscreen-content,
+    html.md-hide-endscreen .ytp-autonav-endscreen-upnext-container {
+      display: none !important;
+    }
+
+    /* ============================================================
+   5. OPTIONAL: HIDE COMMENTS
+   ============================================================ */
+    html.md-hide-comments ytd-comments#comments {
+      display: none !important;
+    }

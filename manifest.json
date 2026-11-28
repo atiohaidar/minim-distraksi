@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "Minim Distraksi — YouTube, IG & TikTok",
+  "version": "1.1.0",
+  "description": "Menutup rekomendasi YouTube, Instagram, dan TikTok dengan solid cover tanpa blur agar tetap fokus dan ringan tanpa beban GPU.",
+  "permissions": [
+    "storage"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Minim Distraksi"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.youtube.com/*"
+      ],
+      "css": [
+        "styles.css"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "*://*.instagram.com/*"
+      ],
+      "css": [
+        "social.css"
+      ],
+      "js": [
+        "instagram.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "*://*.tiktok.com/*"
+      ],
+      "css": [
+        "social.css"
+      ],
+      "js": [
+        "tiktok.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}

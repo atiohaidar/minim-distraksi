@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minim Distraksi</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div>
+        <h1>Minim Distraksi</h1>
+        <p class="subtitle">YouTube • Instagram • TikTok</p>
+      </div>
+      <label class="switch" title="Aktifkan / Matikan Extension">
+        <input type="checkbox" id="enabled" />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <section class="section" id="controls">
+      <div class="group-title">YouTube</div>
+
+      <label class="row">
+        <span class="label-group">
+          <span class="label-title">Tutup Homepage Feed</span>
+          <span class="label-desc">Paksa search saat buka YouTube</span>
+        </span>
+        <input type="checkbox" id="coverHome" />
+      </label>
+
+      <label class="row">
+        <span class="label-group">
+          <span class="label-title">Tutup Sidebar Kanan</span>
+          <span class="label-desc">Tutup rekomendasi di halaman nonton</span>
+        </span>
+        <input type="checkbox" id="coverRelated" />
+      </label>
+
+      <label class="row">
+        <span class="label-group">
+          <span class="label-title">Sembunyikan Shorts</span>
+          <span class="label-desc">Hilangkan rak & menu Shorts</span>
+        </span>
+        <input type="checkbox" id="hideShorts" />
+      </label>
+
+      <label class="row">
+        <span class="label-group">
+          <span class="label-title">Kunci 1 Shorts Saja</span>
+          <span class="label-desc">Hilangkan Shorts berikutnya & anti-scroll</span>
+        </span>
+        <input type="checkbox" id="singleShort" />
+      </label>
+
+      <label class="row">
+        <span class="label-group">
+          <span class="label-title">Sembunyikan End-Screen</span>
+          <span class="label-desc">Hilangkan popup video di akhir</span>
+        </span>
+        <input type="checkbox" id="hideEndscreen" />
+      </label>
+
+      <label class="row">
+        <span class="label-group">
+          <span class="label-title">Sembunyikan Komentar</span>
+          <span class="label-desc">Opsional (default tampil)</span>
+        </span>
+        <input type="checkbox" id="hideComments" />
+      </label>
+
+      <div class="group-title">Instagram</div>
+
+      <label class="row">
+        <span class="label-group">
+          <span class="label-title">Tutup Home Feed & Explore</span>
+          <span class="label-desc">Fokus ke Search & DM aja</span>
+        </span>
+        <input type="checkbox" id="igCoverHome" />
+      </label>
+
+      <label class="row">
+        <span class="label-group">
+          <span class="label-title">Kunci 1 Reels Saja</span>
+          <span class="label-desc">Anti-scroll ke Reels berikutnya</span>
+        </span>
+        <input type="checkbox" id="igSingleReel" />
+      </label>
+
+      <div class="group-title">TikTok</div>
+
+      <label class="row">
+        <span class="label-group">
+          <span class="label-title">Tutup FYP Homepage</span>
+          <span class="label-desc">Paksa search & pause auto-play</span>
+        </span>
+        <input type="checkbox" id="ttCoverFyp" />
+      </label>
+
+      <label class="row">
+        <span class="label-group">
+          <span class="label-title">Kunci 1 Video Saja</span>
+          <span class="label-desc">Hilangkan video berikutnya & anti-scroll</span>
+        </span>
+        <input type="checkbox" id="ttSingleVideo" />
+      </label>
+
+      <div class="theme-block">
+        <span class="label-title">Warna Penutup (Tanpa Blur)</span>
+        <div class="theme-grid" id="themeGrid">
+          <button type="button" class="theme-btn" data-theme="auto">Auto</button>
+          <button type="button" class="theme-btn" data-theme="charcoal">Charcoal</button>
+          <button type="button" class="theme-btn" data-theme="slate">Slate</button>
+          <button type="button" class="theme-btn" data-theme="paper">Paper</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

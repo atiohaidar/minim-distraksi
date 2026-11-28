@@ -1,0 +1,197 @@
+/* ============================================================
+   Minim Distraksi — Instagram & TikTok Solid Covers (Zero Blur)
+   ============================================================ */
+
+:root {
+  --md-surface: #161618;
+  --md-border: #2c2c32;
+  --md-text: #f1f1f4;
+  --md-muted: #9c9ca8;
+  --md-btn-bg: #25252b;
+  --md-btn-hover: #33333c;
+}
+
+@media (prefers-color-scheme: light) {
+  html:not([data-md-theme]) {
+    --md-surface: #f5f5f7;
+    --md-border: #dcdce2;
+    --md-text: #18181b;
+    --md-muted: #5e5e6b;
+    --md-btn-bg: #e6e6ec;
+    --md-btn-hover: #d8d8e0;
+  }
+}
+
+html[data-md-theme="charcoal"] {
+  --md-surface: #141416;
+  --md-border: #2a2a2e;
+  --md-text: #ececef;
+  --md-muted: #9a9aa3;
+  --md-btn-bg: #232328;
+  --md-btn-hover: #303038;
+}
+
+html[data-md-theme="slate"] {
+  --md-surface: #1b222c;
+  --md-border: #2d3848;
+  --md-text: #edf2f7;
+  --md-muted: #9aa8bc;
+  --md-btn-bg: #273242;
+  --md-btn-hover: #344256;
+}
+
+html[data-md-theme="paper"] {
+  --md-surface: #f4f1ea;
+  --md-border: #ddd6c7;
+  --md-text: #22201c;
+  --md-muted: #666055;
+  --md-btn-bg: #e6e0d3;
+  --md-btn-hover: #d8d0bf;
+}
+
+/* Shared Solid Cover Card (Zero Blur / Zero GPU Overhead) */
+.md-social-cover {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background-color: var(--md-surface);
+  border: 1px solid var(--md-border);
+  border-radius: 16px;
+  padding: 44px 26px;
+  margin: 28px auto;
+  max-width: 470px;
+  width: calc(100% - 24px);
+  text-align: center;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--md-text);
+  z-index: 20;
+  position: relative;
+}
+
+.md-cover-badge {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--md-muted);
+}
+
+.md-cover-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--md-text);
+  line-height: 1.35;
+}
+
+.md-cover-desc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--md-muted);
+  line-height: 1.5;
+  max-width: 360px;
+}
+
+.md-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 6px;
+}
+
+.md-btn {
+  appearance: none;
+  border: 1px solid var(--md-border);
+  background-color: var(--md-btn-bg);
+  color: var(--md-text);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.md-btn:hover {
+  background-color: var(--md-btn-hover);
+}
+
+.md-btn-ghost {
+  background-color: transparent;
+  color: var(--md-muted);
+}
+
+.md-btn-ghost:hover {
+  color: var(--md-text);
+  background-color: var(--md-btn-bg);
+}
+
+/* ============================================================
+   INSTAGRAM RULES
+   ============================================================ */
+
+/* 1. Instagram Home Feed Cover (only on "/" route) */
+html.md-ig-cover-home[data-md-ig-route="home"]:not(.md-ig-reveal-home) main article,
+html.md-ig-cover-home[data-md-ig-route="home"]:not(.md-ig-reveal-home) div[style*="padding-bottom"] > article {
+  display: none !important;
+}
+
+/* Collapse the giant virtual-scroll spacer & hide infinite-scroll loading spinner on Instagram Home */
+html.md-ig-cover-home[data-md-ig-route="home"]:not(.md-ig-reveal-home) main div:has(> article) {
+  padding-bottom: 0 !important;
+  min-height: 0 !important;
+}
+
+html.md-ig-cover-home[data-md-ig-route="home"]:not(.md-ig-reveal-home) main [data-visualcompletion="loading-state"],
+html.md-ig-cover-home[data-md-ig-route="home"]:not(.md-ig-reveal-home) main div:has(> [data-visualcompletion="loading-state"][role="progressbar"]) {
+  display: none !important;
+}
+
+/* 2. Instagram Explore Cover (ONLY hide recommendations grid below Search bar!) */
+html.md-ig-cover-home[data-md-ig-route="explore"]:not(.md-ig-reveal-explore) main div:has(> div[style*="--x-gridTemplateColumns"]),
+html.md-ig-cover-home[data-md-ig-route="explore"]:not(.md-ig-reveal-explore) main div[style*="--x-gridTemplateColumns"],
+html.md-ig-cover-home[data-md-ig-route="explore"]:not(.md-ig-reveal-explore) main [data-visualcompletion="loading-state"],
+html.md-ig-cover-home[data-md-ig-route="explore"]:not(.md-ig-reveal-explore) main div:has(> [data-visualcompletion="loading-state"][role="progressbar"]) {
+  display: none !important;
+}
+
+/* 3. Instagram Single Reel Lock (hide non-active sibling reels on /reels/ & /reel/) */
+html.md-ig-single-reel[data-md-ig-route="reels"] .md-ig-reel-hidden {
+  display: none !important;
+}
+
+/* ============================================================
+   TIKTOK RULES
+   ============================================================ */
+
+/* 1. TikTok Homepage / FYP Cover */
+html.md-tt-cover-fyp[data-md-tt-route="fyp"]:not(.md-tt-reveal-fyp) #column-list-container > :not(.md-social-cover),
+html.md-tt-cover-fyp[data-md-tt-route="fyp"]:not(.md-tt-reveal-fyp) [data-e2e="feed-navigation-prev"],
+html.md-tt-cover-fyp[data-md-tt-route="fyp"]:not(.md-tt-reveal-fyp) [data-e2e="feed-navigation-next"] {
+  display: none !important;
+}
+
+html.md-tt-cover-fyp[data-md-tt-route="fyp"]:not(.md-tt-reveal-fyp) #column-list-container {
+  overflow-y: hidden !important;
+}
+
+/* 2. TikTok Single Video Only (no next video peeking / no doomscroll) */
+html.md-tt-single-video article[data-e2e="recommend-list-item-container"]:not([data-scroll-index="0"]),
+html.md-tt-single-video [data-e2e="feed-navigation-prev"],
+html.md-tt-single-video [data-e2e="feed-navigation-next"] {
+  display: none !important;
+}
+
+html.md-tt-single-video #column-list-container {
+  overflow-y: hidden !important;
+}
+
+/* 3. TikTok Right Panel "You may like" Recommendations Cover (Keep Comments tab!) */
+html.md-tt-single-video:not(.md-tt-reveal-related) [class*="DivRelatedTabContainer"] > :not(.md-social-cover),
+html.md-tt-single-video:not(.md-tt-reveal-related) [data-e2e="video-detail-related-video"] {
+  display: none !important;
+}
