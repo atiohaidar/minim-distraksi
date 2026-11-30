@@ -104,9 +104,21 @@
         child.querySelector('div[aria-label="Video player"], video')
       );
       if (childrenWithPlayer.length > 1) {
-        // Keep only the first visible/active reel item, hide all others below it
+        // Pick the reel card actually visible in the viewport (avoid hiding the active one)
+        const vh = window.innerHeight || 800;
+        let activeIdx = 0;
+        let bestVisible = -1;
         childrenWithPlayer.forEach((child, idx) => {
-          if (idx > 0) {
+          const rect = child.getBoundingClientRect();
+          const visibleHeight = Math.min(rect.bottom, vh) - Math.max(rect.top, 0);
+          if (visibleHeight > bestVisible) {
+            bestVisible = visibleHeight;
+            activeIdx = idx;
+          }
+        });
+
+        childrenWithPlayer.forEach((child, idx) => {
+          if (idx !== activeIdx) {
             child.classList.add("md-ig-reel-hidden");
             pauseHiddenVideos(child);
           } else {
@@ -139,10 +151,8 @@
         // Pause videos inside hidden feed articles
         main.querySelectorAll("article").forEach(pauseHiddenVideos);
 
-        const feedWrapper = main.querySelector("div:has(> article)");
-        const targetHost = feedWrapper ? feedWrapper.parentElement : main;
-        if (targetHost && !document.querySelector('.md-social-cover[data-md-cover-type="home"]')) {
-          targetHost.prepend(createCover("home"));
+        if (!main.querySelector('.md-social-cover[data-md-cover-type="home"]')) {
+          main.prepend(createCover("home"));
         }
       }
     } else {
@@ -246,6 +256,21 @@
     const observer = new MutationObserver(scheduleEnsure);
     observer.observe(document.body, { childList: true, subtree: true });
   }
+
+  // React immediately to Instagram SPA navigation
+  const origPushState = history.pushState;
+  history.pushState = function (...args) {
+    const res = origPushState.apply(this, args);
+    scheduleEnsure();
+    return res;
+  };
+  const origReplaceState = history.replaceState;
+  history.replaceState = function (...args) {
+    const res = origReplaceState.apply(this, args);
+    scheduleEnsure();
+    return res;
+  };
+  window.addEventListener("popstate", scheduleEnsure);
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", startObserver, { once: true });

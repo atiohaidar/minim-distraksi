@@ -136,16 +136,12 @@ html[data-md-theme="paper"] {
 
 /* 1. Instagram Home Feed Cover (only on "/" route) */
 html.md-ig-cover-home[data-md-ig-route="home"]:not(.md-ig-reveal-home) main article,
-html.md-ig-cover-home[data-md-ig-route="home"]:not(.md-ig-reveal-home) div[style*="padding-bottom"] > article {
+html.md-ig-cover-home[data-md-ig-route="home"]:not(.md-ig-reveal-home) div[style*="padding-bottom"] > article,
+html.md-ig-cover-home[data-md-ig-route="home"]:not(.md-ig-reveal-home) main div:has(> article) {
   display: none !important;
 }
 
-/* Collapse the giant virtual-scroll spacer & hide infinite-scroll loading spinner on Instagram Home */
-html.md-ig-cover-home[data-md-ig-route="home"]:not(.md-ig-reveal-home) main div:has(> article) {
-  padding-bottom: 0 !important;
-  min-height: 0 !important;
-}
-
+/* Hide infinite-scroll loading spinner on Instagram Home */
 html.md-ig-cover-home[data-md-ig-route="home"]:not(.md-ig-reveal-home) main [data-visualcompletion="loading-state"],
 html.md-ig-cover-home[data-md-ig-route="home"]:not(.md-ig-reveal-home) main div:has(> [data-visualcompletion="loading-state"][role="progressbar"]) {
   display: none !important;

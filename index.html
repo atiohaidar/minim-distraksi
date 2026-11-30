@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minim Distraksi — Cara Pasang & Pakai</title>
+  <style>
+    :root {
+      --bg: #141416;
+      --surface: #1b1b1f;
+      --border: #2c2c34;
+      --text: #ececf1;
+      --muted: #9a9aa6;
+      --accent: #4f8cff;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f6f6f8;
+        --surface: #ffffff;
+        --border: #e0e0e6;
+        --text: #18181b;
+        --muted: #5c5c68;
+        --accent: #2563eb;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 15px;
+    }
+
+    main {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 48px 20px 72px;
+    }
+
+    header {
+      margin-bottom: 36px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+    }
+
+    .lead {
+      margin: 0 0 18px;
+      color: var(--muted);
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    h2 {
+      margin: 32px 0 12px;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    ol, ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-top: 12px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .note {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Minim Distraksi</h1>
+      <p class="lead">
+        Extension Chrome/Edge/Brave sederhana untuk menutup rekomendasi di YouTube, Instagram, dan TikTok dengan warna solid (tanpa blur) supaya tetap ringan.
+      </p>
+      <div class="links">
+        <a class="btn btn-primary" href="https://github.com/atiohaidar/minim-distraksi" target="_blank" rel="noopener">Lihat di GitHub</a>
+        <a class="btn" href="#cara-pasang">Cara Pasang</a>
+        <a class="btn" href="#cara-pakai">Cara Pakai</a>
+      </div>
+    </header>
+
+    <section id="cara-pasang">
+      <h2>Cara Pasang (Load Unpacked)</h2>
+      <div class="card">
+        <ol>
+          <li>Download atau clone repository dari GitHub, lalu ekstrak jika berbentuk ZIP.</li>
+          <li>Buka halaman extension di browser: <code>chrome://extensions</code> (atau <code>edge://extensions</code> / <code>brave://extensions</code>).</li>
+          <li>Aktifkan <strong>Developer mode</strong> di pojok kanan atas.</li>
+          <li>Klik <strong>Load unpacked</strong>, lalu pilih folder <code>minim-distraksi</code> yang berisi file <code>manifest.json</code>.</li>
+          <li>Refresh tab YouTube, Instagram, atau TikTok yang sedang terbuka.</li>
+        </ol>
+      </div>
+      <p class="note">
+        Catatan: Setiap kali ada update file lokal, cukup klik tombol <strong>Reload (↻)</strong> di kartu extension lalu refresh halaman webnya.
+      </p>
+    </section>
+
+    <section id="cara-pakai">
+      <h2>Cara Pakai</h2>
+      <p>Klik ikon extension di toolbar browser untuk mengatur fitur per platform:</p>
+      <div class="card">
+        <ul>
+          <li><strong>YouTube:</strong> Menutup feed homepage agar langsung fokus ke Search, menutup sidebar rekomendasi kanan (Playlist, Transcript, Chapters, dan komentar tetap tampil), menyembunyikan rak Shorts, dan mengunci pemutar Shorts hanya 1 video saja.</li>
+          <li><strong>Instagram:</strong> Menutup feed beranda dan grid Explore (Search bar &amp; DM tetap normal), serta mengunci Reels agar tidak bisa di-scroll ke video berikutnya.</li>
+          <li><strong>TikTok:</strong> Menutup FYP dengan solid cover, mengunci 1 video saja, dan menutup tab <em>You may like</em> di sebelah kanan (tab <em>Comments</em> tetap bisa dibuka).</li>
+        </ul>
+      </div>
+      <p class="note">
+        Kalau sewaktu-waktu butuh melihat rekomendasi, pakai tombol <strong>Tampilkan sementara</strong> langsung di kartu penutup — saat pindah halaman, penutup akan aktif lagi otomatis.
+      </p>
+    </section>
+
+    <section>
+      <h2>Pilihan Warna Penutup</h2>
+      <p>
+        Di bagian bawah popup tersedia 4 pilihan warna solid tanpa efek blur: <code>Auto</code> (ikut tema sistem/YouTube), <code>Charcoal</code>, <code>Slate</code>, dan <code>Paper</code>.
+      </p>
+    </section>
+
+    <footer>
+      Source code: <a href="https://github.com/atiohaidar/minim-distraksi" target="_blank" rel="noopener">github.com/atiohaidar/minim-distraksi</a>
+    </footer>
+  </main>
+</body>
+</html>
